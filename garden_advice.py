@@ -1,32 +1,29 @@
 """
 Garden Advice Program
 
-Determines gardening advice based on a hardcoded season and plant type.
+Determines gardening advice based on a user-entered season and plant type.
 """
 
-# Hardcoded values for the season and plant type
-season = "summer"  # TODO: Replace with input() to allow user interaction.
-plant_type = "flower"  # TODO: Replace with input() to allow user interaction.
+# Advice stored in dictionaries for multiple plants and seasons
+SEASON_ADVICE = {
+    "summer": "Water your plants regularly and provide some shade.\n",
+    "winter": "Protect your plants from frost with covers.\n",
+}
+
+PLANT_ADVICE = {
+    "flower": "Use fertiliser to encourage blooms.",
+    "vegetable": "Keep an eye out for pests!",
+}
 
 
 def get_season_advice(season):
     """Return gardening advice based on the given season."""
-    if season == "summer":
-        return "Water your plants regularly and provide some shade.\n"
-    elif season == "winter":
-        return "Protect your plants from frost with covers.\n"
-    else:
-        return "No advice for this season.\n"
+    return SEASON_ADVICE.get(season, "No advice for this season.\n")
 
 
 def get_plant_advice(plant_type):
     """Return gardening advice based on the given plant type."""
-    if plant_type == "flower":
-        return "Use fertiliser to encourage blooms."
-    elif plant_type == "vegetable":
-        return "Keep an eye out for pests!"
-    else:
-        return "No advice for this type of plant."
+    return PLANT_ADVICE.get(plant_type, "No advice for this type of plant.")
 
 
 def generate_advice(season, plant_type):
@@ -37,9 +34,15 @@ def generate_advice(season, plant_type):
     return advice
 
 
-# Print the generated advice
-print(generate_advice(season, plant_type))
+def main():
+    """Run the program, prompting the user for season and plant type."""
+    season = input("Enter the season (summer/winter): ").strip().lower()
+    plant_type = input("Enter the plant type (flower/vegetable): ").strip().lower()
+    print(generate_advice(season, plant_type))
+
+
+if __name__ == "__main__":
+    main()
 
 # TODO: Examples of possible features to add:
-# - Store advice in a dictionary for multiple plants and seasons.
 # - Recommend plants based on the entered season.
